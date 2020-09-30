@@ -1,1 +1,1 @@
-Welcome to the mycorrhiza wiki!
+You should probably consult [Metarrhiza](https://github.com/bouncepaw/metarrhiza).
