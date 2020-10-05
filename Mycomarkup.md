@@ -77,7 +77,16 @@ These are special links that should be displayed somewhat different. Other than 
 ```
 
 ### Code blocks
-They are the same as in markdown. Can't show them because this document is in markdown.
+They are the same as in markdown.
+
+`````markdown
+```lang
+```
+Use more quotes to escape quotes:
+````lang
+```
+````
+`````
 
 ### Blockquotes
 > They are the same as in markdown.
