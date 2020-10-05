@@ -65,7 +65,8 @@ This is a [[link|to the same hypha, but it's displayed without the word link]].
 
 #### Text decorations
 ```
-There are //italic//, **bold**, `monospace`, ^superscript^, ,,subscript,, , !!highlight!! styles available. They have to start and end in the same paragraph. There can't be a space after the opening tag. Tags can be nested: //**like** `that`//.
+There are //italic//, **bold**, `monospace`, ^superscript^, ,,subscript,, , !!highlight!! styles available. They have to start and end in the same paragraph. There can't be a space after the opening tag. Tags can be nested: !!**like** `that`!!.
+```
 
 ### Rocket links
 These are special links that should be displayed somewhat different. Other than that, they are the same.
