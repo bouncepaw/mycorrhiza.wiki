@@ -76,13 +76,13 @@ These are special links that should be displayed somewhat different. Other than 
 ```
 
 ### Code blocks
-They are the same as in markdown:
-```
- ```js
- const x = y => y(y)
- console.log(x(x))
- ```
-```
+They are the same as in markdown. Can't show them because this document is in markdown.
+
+### Blockquotes
+> They are the same as in markdown.
+>> All mycomarkup rules apply right of the quotesigns.
+>> ### headings are available, for example
+>> => rocket_links Rocket links!
 
 ### Transclusion
 ```
