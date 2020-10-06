@@ -172,3 +172,20 @@ table {
 || New Zealand
 }
 ```
+
+### Spoilers
+```
+spoiler {
+This tag is collapsed until clicked on.
+
+Usually used to hide unnecessary data or spoilers.
+}
+
+spoiler open {
+This spoiler is open by default
+}
+
+spoiler Title {
+Override default spoiler text
+}
+```
