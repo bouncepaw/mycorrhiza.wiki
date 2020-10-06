@@ -43,15 +43,30 @@ Use bullets `*` to indicate nesting level. You must use a space after bullets.
  This line started with a whitespace. It means it is part of the previous list element (BAB, in this case).
 ```
 
+### Numbered lists
+The same as unordered, but prepend or append the bullets with numbers.
+```
+0* Prepended numbers are used for auto-indexing of lists.
+7* You can use any numbers on the left.
+**4 But if you need to set an exact index, write the number on the right.
+**5 There can't be any spaces between numbers and bullets.
+
+ As with unordered lists, next paragraphs that start with a whitespace end up being a part of the list.
+
+ **NB.** These asterisks are not list bullets.
+```
+
 ### Paragraphs
 ```
-This is the first paragraph. Each paragraph spans exactly one line in the source code, it is up to the text editor to soft-wrap the paragraphs.
+This is the first paragraph. Each paragraph
+may span consecutive lines in the source code.
 
 This is the second paragraph.
-This is the third.
+This is also part of the second paragraph.
 
-You can force the parser not to break paragraph by inserting \\ at end of line\\
-like this. This is still the same paragraph.
+You can force the parser to break paragraph by inserting \\ at end of line\\
+like this. This is still the same paragraph, but there is a forced line break.
+If mycomarkup is converted into HTML, it is done with <br/>.
 ```
 
 Paragraphs can contain any number of inline elements:
@@ -148,6 +163,7 @@ affliance | Serious inc.
 ```
 
 ### Tables
+**TODO:** think more about it.
 ```
 table {
 ! City      ! Country
