@@ -5,6 +5,8 @@ A concept of a new markup language for MycorrhizaWiki.
 * Be a superset of gemtext
 
 ## Pragmas
+**Note:** I do not plan to implement pragmas immediately. Just know that they'll be implemented someday. They are not crucial.
+
 Mycodocuments may begin with pragmas. A pragma follows this grammar:
 ```
 <pragma> ::= "@" <pragma name> LWS+ <pragma value> "\r" "\n"
