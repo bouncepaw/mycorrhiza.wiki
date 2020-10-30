@@ -45,20 +45,7 @@ Use bullets `*` to indicate nesting level. You must use a space after bullets.
 ```
 
 ### Numbered lists
-Choose one
-#### Design 1
-The same as unordered, but prepend or append the bullets with numbers.
-```
-0* Prepended numbers are used for auto-indexing of lists.
-7* You can use any numbers on the left.
-**4 But if you need to set an exact index, write the number on the right.
-**5 There can't be any spaces between numbers and bullets.
 
- As with unordered lists, next paragraphs that start with a whitespace end up being a part of the list.
-
- **NB.** These asterisks are not list bullets.
-```
-#### Design 2
 The same as unordered, but write a dot after the asterisks.
 ```
 *. Such dotted bullets have auto-indexing. So, this is entry 1.
