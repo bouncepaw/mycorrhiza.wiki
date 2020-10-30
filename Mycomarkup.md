@@ -1,4 +1,4 @@
-A concept of a new markup language for MycorrhizaWiki.
+A concept of a new markup language for MycorrhizaWiki. This document is not up-to-date, it's more like an insight to the future. The actual list of implemented mycomarkup features is available on hypha `mycomarkup` in metarrhiza. You can view [its source](https://github.com/bouncepaw/metarrhiza/blob/master/mycomarkup.myco).
 
 ## Goals
 * Unambiguous, sensible syntax
@@ -9,17 +9,16 @@ A concept of a new markup language for MycorrhizaWiki.
 
 Mycodocuments may begin with pragmas. A pragma follows this grammar:
 ```
-<pragma> ::= "@" <pragma name> LWS+ <pragma value> "\r" "\n"
+<pragma> ::= "@" <pragma name> LWS+ <pragma value> ["\r"] "\n"
 ```
 
 Here are possible pragmas and their values:
 * **lang**: _any language id_. Sets root `<html>`'s `lang` attribute. Used to indicate what language the document is written in. Default: `en`.
-* **format**: _gemtext_ or _myco_. Sets the set of rules for the body of the document. Default: `myco`.
+* **format**: _myco_ or other implemented markup ids. Sets the set of rules for the body of the document. Default: `myco`.
 * **redirect**: _any hypha name_. Tells the engine that the user should be redirected to the named hypha with a visible notice.
 * **source**: _hypha or url_. Tells the engine that the body of this hypha should be ignored, and contents of a document located on the hypha or url shall be used instead. This is part of the far future mycorrhiza functionality.
 
 ## Body
-For definition of gemtext syntax, see section 5 of [gemini spec](https://gemini.circumlunar.space/docs/specification.html). The rest of this document discusses `myco` format only.
 
 ### Headings
 There are 6 levels of headings, like in Markdown but you must use a space after octothorps.
@@ -46,6 +45,8 @@ Use bullets `*` to indicate nesting level. You must use a space after bullets.
 ```
 
 ### Numbered lists
+Choose one
+#### Design 1
 The same as unordered, but prepend or append the bullets with numbers.
 ```
 0* Prepended numbers are used for auto-indexing of lists.
@@ -56,6 +57,14 @@ The same as unordered, but prepend or append the bullets with numbers.
  As with unordered lists, next paragraphs that start with a whitespace end up being a part of the list.
 
  **NB.** These asterisks are not list bullets.
+```
+#### Design 2
+The same as unordered, but write a dot after the asterisks.
+```
+*. Such dotted bullets have auto-indexing. So, this is entry 1.
+*. This is entry 2.
+**. This is entry 2.1.
+*3. If you need an exact index, just write it before the dot.
 ```
 
 ### Paragraphs
@@ -70,6 +79,8 @@ You can force the parser to break paragraph by inserting \\ at end of line\\
 like this. This is still the same paragraph, but there is a forced line break.
 If mycomarkup is converted into HTML, it is done with <br/>.
 ```
+
+**Option:** what if a single backslash is used to force line break?
 
 Paragraphs can contain any number of inline elements:
 
@@ -106,10 +117,15 @@ Use more quotes to escape quotes:
 `````
 
 ### Blockquotes
-> They are the same as in markdown.
->> All mycomarkup rules apply right of the quotesigns.
+```
+>The space after the greater-than is optional.
+>This is the same paragraph.
+>
+>> Full mycomarkup is available here.
 >> ### headings are available, for example
 >> => rocket_links Rocket links!
+> > You can have any number of spaces between the greater-thans.
+```
 
 ### Transclusion
 ```
@@ -165,7 +181,7 @@ affliance | Serious inc.
 ```
 
 ### Tables
-**TODO:** think more about it.
+Start cells with either exclamation mark (for heading cells) or vertical bars (for regular cells). If you put several of them, the cell will span several columns (colspan).
 ```
 table {
 ! City      ! Country
@@ -175,7 +191,17 @@ table {
 }
 ```
 
-### Spoilers
+If a cell starts with a curly brace (minus the whitespace), you can have multi-line cells. The row continues after the closing curly brace.
+```
+table {
+| 1:1 | 1:2 | 1:3
+| 2:1 | { 2:2
+
+This is still 2:2. } | 2:3
+}
+```
+
+### Spoilers and collapsibles
 ```
 spoiler {
 This tag is collapsed until clicked on.
@@ -183,11 +209,29 @@ This tag is collapsed until clicked on.
 Usually used to hide unnecessary data or spoilers.
 }
 
-spoiler open {
+collapse {
 This spoiler is open by default
 }
 
 spoiler Title {
 Override default spoiler text
 }
+
+collapse Title {
+Analogously. 
+}
+```
+
+### Message blocks
+Useful for conversations.
+```
+msg { What do you think of this new feature? }
+msg { This is so cool and unique! No other wiki markup has it! }
+```
+
+You can put a hypha name before the opening curly brace, it'll end up looking as sender's name in messenger apps. By clicking on it, you can follow the link.
+```
+msg user/Alice { Don't you think this syntax is kinda ad-hoc? }
+msg user/Bob { It is. }
+```
 ```
