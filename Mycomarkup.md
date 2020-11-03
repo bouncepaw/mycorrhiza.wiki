@@ -125,16 +125,16 @@ http://example.org/cat.png
 
 Specify width and height:
 img {
-a: 300
-b: 400*500
-c: *300
-d: 70%
+a| 300
+b| 400*500
+c| *300
+d| 70%
 }
 
 Set captions to the images:
 img {
-images/image1: 200 { This is an image of a crocodile 200 pixels wide. }
-images/image2: { Captions can contain all inline //tags//. }
+images/image1| 200 { This is an image of a crocodile 200 pixels wide. }
+images/image2| { Captions can contain all inline //tags//. }
 http://example.org/cat.png: {
 Several paragraphs can be in one caption.
 
