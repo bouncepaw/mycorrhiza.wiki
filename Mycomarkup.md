@@ -4,20 +4,6 @@ A concept of a new markup language for MycorrhizaWiki. This document is not up-t
 * Unambiguous, sensible syntax
 * Be a superset of gemtext
 
-## Pragmas
-**Note:** I do not plan to implement pragmas immediately. Just know that they'll be implemented someday. They are not crucial.
-
-Mycodocuments may begin with pragmas. A pragma follows this grammar:
-```
-<pragma> ::= "@" <pragma name> LWS+ <pragma value> ["\r"] "\n"
-```
-
-Here are possible pragmas and their values:
-* **lang**: _any language id_. Sets root `<html>`'s `lang` attribute. Used to indicate what language the document is written in. Default: `en`.
-* **format**: _myco_ or other implemented markup ids. Sets the set of rules for the body of the document. Default: `myco`.
-* **redirect**: _any hypha name_. Tells the engine that the user should be redirected to the named hypha with a visible notice.
-* **source**: _hypha or url_. Tells the engine that the body of this hypha should be ignored, and contents of a document located on the hypha or url shall be used instead. This is part of the far future mycorrhiza functionality.
-
 ## Body
 
 ### Headings
@@ -139,17 +125,17 @@ http://example.org/cat.png
 
 Specify width and height:
 img {
-a 300
-b 400x500
-c x300
-d 70%
+a: 300
+b: 400x500
+c: x300
+d: 70%
 }
 
 Set captions to the images:
 img {
-images/image1 { This is an image of a crocodile. }
-images/image2 { Captions can contain all inline //tags//. }
-http://example.org/cat.png {
+images/image1: 200 { This is an image of a crocodile 200 pixels wide. }
+images/image2: { Captions can contain all inline //tags//. }
+http://example.org/cat.png: {
 Several paragraphs can be in one caption.
 
 But only paragraphs!
