@@ -126,8 +126,8 @@ http://example.org/cat.png
 Specify width and height:
 img {
 a: 300
-b: 400x500
-c: x300
+b: 400*500
+c: *300
 d: 70%
 }
 
