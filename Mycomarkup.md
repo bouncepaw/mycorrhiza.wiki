@@ -48,12 +48,10 @@ may span consecutive lines in the source code.
 This is the second paragraph.
 This is also part of the second paragraph.
 
-You can force the parser to break paragraph by inserting \\ at end of line\\
+You can force the parser to break paragraph by inserting \ at end of line\
 like this. This is still the same paragraph, but there is a forced line break.
 If mycomarkup is converted into HTML, it is done with <br/>.
 ```
-
-**Option:** what if a single backslash is used to force line break?
 
 Paragraphs can contain any number of inline elements:
 
@@ -68,6 +66,12 @@ This is a [[link|to the same hypha, but it's displayed without the word link]].
 ```
 There are //italic//, **bold**, `monospace`, ^superscript^, ,,subscript,, , !!highlight!! styles available. They have to start and end in the same paragraph. There can't be a space after the opening tag. Tags can be nested: !!**like** `that`!!.
 ```
+
+#### Usertags
+```
+Write at-sign and a username to link to a user: @bouncepaw
+```
+Write at-sign and a username to link to a user: @bouncepaw
 
 ### Rocket links
 These are special links that should be displayed somewhat different. Other than that, they are the same.
